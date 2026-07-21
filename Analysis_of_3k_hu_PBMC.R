@@ -4,13 +4,10 @@ library(patchwork)
 
 #switched from filtered feature to raw feature due to %mt=0
 # Downloaded and extracted raw data and used double \\ to signify path
-lymph.data <- Read10X(data.dir = "C:\\Users\\Tessa.Goerish\\OneDrive - Bio-Techne Corporation\\Desktop\\BMS690\\part 2\\final\\Targeted_NGSC3_DI_HodgkinsLymphoma_Immunology_filtered_feature_bc_matrix\\raw_feature_bc_matrix")
+lymph.data <- Read10X(data.dir = "filepath")
 # Initialize the Seurat object with the raw (non-normalized data).
 lymph <- CreateSeuratObject(counts = lymph.data, project = "lymph3k", min.cells = 3, min.features = 200)
 lymph
-
-# Lets examine a few genes in the first thirty cells
-lymph.data[c("CD3D", "TCL1A", "MS4A1"), 1:30]
 
 # The [[ operator can add columns to object metadata. This is a great place to stash QC stats
 lymph[["percent.mt"]] <- PercentageFeatureSet(lymph, pattern = "^MT-")
